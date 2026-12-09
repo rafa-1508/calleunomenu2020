@@ -1,0 +1,617 @@
+
+:root {
+  --blue: #102A63;
+  --blue-dark: #081A40;
+  --green: #16834B;
+  --green-light: #20A45F;
+  --white: #FFFFFF;
+  --cream: #F7F8FA;
+  --text: #252525;
+  --gray: #6E7480;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 65px;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+  background: var(--white);
+}
+
+/* =========================
+   PORTADA CON IMAGEN ORIGINAL
+========================= */
+
+.hero {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: var(--blue);
+  overflow: hidden;
+}
+
+.cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================
+   INTRODUCCIÓN
+========================= */
+
+.intro {
+  text-align: center;
+  padding: 55px 20px 40px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.intro h1 {
+  color: var(--blue);
+  font-size: clamp(25px, 4vw, 37px);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.intro > p:last-child {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+/* =========================
+   NAVEGACIÓN DE CATEGORÍAS
+========================= */
+
+.category-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow-x: auto;
+  background: var(--blue);
+  scrollbar-width: none;
+}
+
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.category-nav a {
+  flex-shrink: 0;
+  color: var(--white);
+  text-decoration: none;
+  padding: 19px 17px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  border-bottom: 4px solid transparent;
+  transition: .2s;
+}
+
+.category-nav a:hover {
+  background: var(--green);
+  border-bottom-color: var(--green-light);
+}
+
+/* =========================
+   SECCIONES DEL MENÚ
+========================= */
+
+.menu-section {
+  padding: 55px 7% 70px;
+  background: var(--white);
+}
+
+.soft-section {
+  background: var(--cream);
+}
+
+/* =========================
+   BANNERS DE CATEGORÍA
+========================= */
+
+.section-banner {
+  padding: 28px 15px;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 35px;
+}
+
+.section-banner h2 {
+  font-size: clamp(23px, 4vw, 37px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.section-banner p {
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.green-banner {
+  background: var(--green);
+}
+
+.blue-banner {
+  background: var(--blue);
+}
+
+/* =========================
+   PLATILLOS DESTACADOS
+========================= */
+
+.feature-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: stretch;
+  margin: 0 auto 45px;
+  max-width: 1150px;
+  background: var(--cream);
+}
+
+.feature-layout.reverse {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.feature-layout.reverse .feature-photo {
+  order: 2;
+}
+
+.feature-photo {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.feature-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+
+.feature-photo:hover img {
+  transform: scale(1.035);
+}
+
+.photo-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--green);
+  color: var(--white);
+  padding: 12px 18px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.feature-description {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.feature-description h3 {
+  color: var(--blue);
+  font-size: clamp(25px, 4vw, 39px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 17px;
+}
+
+.feature-description > p:not(.eyebrow) {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.feature-price {
+  margin-top: 22px;
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.feature-price span {
+  color: var(--gray);
+  padding: 0 6px;
+}
+
+/* =========================
+   LISTAS DE PRODUCTOS
+========================= */
+
+.menu-list-area {
+  max-width: 1100px;
+  margin: 45px auto 0;
+}
+
+.menu-list-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.menu-list-heading h3,
+.list-subtitle {
+  color: var(--blue);
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.menu-list-heading p {
+  margin-top: 8px;
+  color: var(--gray);
+  font-size: 12px;
+}
+
+.list-subtitle {
+  margin: 38px 0 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #DDE3EC;
+  position: relative;
+}
+
+.list-subtitle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 55px;
+  height: 3px;
+  background: var(--green);
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 40px;
+}
+
+.menu-list.two-columns {
+  grid-template-columns: 1fr 1fr;
+}
+
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 5px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.menu-item h4 {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.menu-item p {
+  color: var(--gray);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.menu-item strong {
+  flex-shrink: 0;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* =========================
+   PIE DE PÁGINA
+========================= */
+
+.footer {
+  background: var(--blue-dark);
+  color: var(--white);
+  text-align: center;
+  padding: 50px 20px 30px;
+}
+
+.footer .logo {
+  display: inline-block;
+  color: var(--white);
+  font-size: 27px;
+  font-weight: 900;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.footer .logo span {
+  color: var(--green-light);
+}
+
+.footer p {
+  color: #5887e4;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.back-top {
+  display: inline-block;
+  color: var(--green-light);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  margin: 25px 0;
+}
+
+.footer small {
+  display: block;
+  color: #AEBBD1;
+  font-size: 10px;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 850px) {
+  .menu-section {
+    padding: 45px 5%;
+  }
+
+  .feature-description {
+    padding: 28px;
+  }
+
+  .feature-photo,
+  .feature-photo img {
+    min-height: 270px;
+  }
+
+  .menu-list.two-columns {
+    gap: 0 20px;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 55px;
+  }
+
+  .cover-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .intro {
+    padding: 40px 15px 30px;
+  }
+
+  .category-nav {
+    justify-content: flex-start;
+  }
+
+  .category-nav a {
+    padding: 16px 13px;
+    font-size: 9px;
+  }
+
+  .menu-section {
+    padding: 35px 15px 45px;
+  }
+
+  .section-banner {
+    padding: 23px 10px;
+    margin-bottom: 25px;
+  }
+
+  .section-banner p {
+    font-size: 9px;
+  }
+
+  .feature-layout,
+  .feature-layout.reverse {
+    grid-template-columns: 1fr;
+    margin-bottom: 30px;
+  }
+
+  .feature-layout.reverse .feature-photo {
+    order: 0;
+  }
+
+  .feature-photo,
+  .feature-photo img {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .feature-description {
+    padding: 25px 20px;
+  }
+
+  .feature-description h3 {
+    font-size: 27px;
+  }
+
+  .feature-description > p:not(.eyebrow) {
+    font-size: 12px;
+  }
+
+  .feature-price {
+    font-size: 16px;
+  }
+
+  .menu-list-area {
+    margin-top: 30px;
+  }
+
+  .menu-list.two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-item {
+    padding: 14px 3px;
+  }
+
+  .menu-item h4 {
+    font-size: 13px;
+  }
+
+  .menu-item strong {
+    font-size: 14px;
+  }
+
+  .menu-list-heading h3,
+  .list-subtitle {
+    font-size: 18px;
+  }
+}
+
+
+/* =================================
+   CORTES DE CARNE - CALLE UNO
+================================= */
+
+#cortes-carne {
+  width: 100%;
+  margin-top: 45px;
+  margin-bottom: 45px;
+}
+
+#cortes-carne .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #16c76a;
+  padding-bottom: 12px;
+}
+
+#cortes-carne .eyebrow {
+  color: #16c76a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+#cortes-carne .section-heading h2 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0;
+}
+
+#cortes-carne .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+#cortes-carne .menu-card {
+  background: #101d3b;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 15px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+#cortes-carne .menu-card:hover {
+  transform: translateY(-4px);
+  border-color: #16c76a;
+}
+
+#cortes-carne .category-photo {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 11px;
+  margin-bottom: 15px;
+  background: #0a142c;
+}
+
+#cortes-carne .category-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+#cortes-carne .menu-card:hover .category-photo img {
+  transform: scale(1.04);
+}
+
+#cortes-carne .menu-card h3 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+#cortes-carne .description {
+  color: #c5ccda;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+#cortes-carne .menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 13px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+#cortes-carne .menu-item strong {
+  color: #16c76a;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  #cortes-carne .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #cortes-carne .section-heading h2 {
+    font-size: 25px;
+  }
+
+  #cortes-carne .category-photo {
+    height: 210px;
+  }
+}
+
